@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For My Life 🥺</title>
+    <style>
+        :root {
+            --soft-pink: #fff0f3;
+            --deep-pink: #ff4d6d;
+        }
+        body {
+            margin: 0; padding: 0; overflow: hidden;
+            background: var(--soft-pink);
+            font-family: 'Georgia', serif;
+            height: 100vh; display: flex; align-items: center; justify-content: center;
+            touch-action: none;
+        }
+
+        /* The hidden message container */
+        #letter-container {
+            width: 85%; max-width: 450px;
+            background: white; padding: 40px 25px;
+            border-radius: 20px; box-shadow: 0 10px 30px rgba(255, 77, 109, 0.2);
+            text-align: center; z-index: 1; position: relative;
+            max-height: 80vh; overflow-y: auto;
+        }
+
+        h1 { color: var(--deep-pink); font-size: 1.8rem; margin-bottom: 20px; }
+        .message {
+            line-height: 1.8; color: #444; font-size: 1.1rem;
+            white-space: pre-line; text-align: left;
+        }
+
+        /* Interactive Kissing Layer */
+        .overlay-kiss {
+            position: fixed; font-size: 45px; cursor: pointer;
+            z-index: 10; user-select: none; transition: all 0.4s ease;
+            filter: drop-shadow(2px 2px 5px rgba(0,0,0,0.1));
+        }
+
+        /* Kissing effects on click */
+        .effect-kiss {
+            position: fixed; pointer-events: none; z-index: 100;
+            font-size: 30px; animation: fly-away 1s forwards;
+        }
+
+        @keyframes fly-away {
+            0% { transform: scale(1) translateY(0); opacity: 1; }
+            100% { transform: scale(3) translateY(-150px) rotate(20deg); opacity: 0; }
+        }
+
+        #instruction {
+            position: fixed; top: 20px; font-weight: bold;
+            color: var(--deep-pink); z-index: 15; text-transform: uppercase;
+            letter-spacing: 1px; font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="instruction">Tap every 💋 to see my heart...</div>
+
+    <div id="letter-container">
+        <h1>For my life 🥺</h1>
+        <div class="message">
+            Happy Valentine's day achuuu 🥹😘
+
+            I want you to know that you are my biggest blessing. From the moment I wake up until I go to sleep, I can feel your presence with me.
+
+            You're more beautiful every day; I am falling for you again and again, even harder 😭😭💗.
+
+            I love you more than my life 🥺💗 and I only want a life with you.
+
+            Enik nee ellathe pattulla ottum ottum ottum , Njan eppollum ente chakkareydey kude kannumtto 😭😭😭😭 loveee youuuuu!
+
+            You are my life and Happy valentine's day chakkarey 😭😭😭💗💗💗. For me you are the world's largest, biggest, beautiful gift 😭😭😭😭😭 enik nee allathe verey onnum venda lovee youuu chakkarey 💗💗💗💗💗💗🥺
+        </div>
+        <div style="font-size: 50px; margin-top: 20px;">💋💋💋</div>
+    </div>
+
+    <script>
+        const kissEmojis = ['💋', '😘', '😚', '👄'];
+        const totalOverlay = 40; // Number of kisses she has to clear
+
+        // Generate the "curtain" of kisses
+        for (let i = 0; i < totalOverlay; i++) {
+            const kiss = document.createElement('div');
+            kiss.className = 'overlay-kiss';
+            kiss.innerHTML = '💋';
+            
+            // Scatter them across the screen
+            kiss.style.left = Math.random() * 90 + 'vw';
+            kiss.style.top = Math.random() * 90 + 'vh';
+            
+            // Random floating animation
+            kiss.animate([
+                { transform: 'translate(0,0)' },
+                { transform: `translate(${Math.random() * 20 - 10}px, ${Math.random() * 20 - 10}px)` }
+            ], {
+                duration: 2000 + Math.random() * 1000,
+                iterations: Infinity,
+                direction: 'alternate'
+            });
+
+            document.body.appendChild(kiss);
+
+            // Click to remove and create "kiss effect"
+            kiss.onclick = (e) => {
+                createEffect(e.clientX, e.clientY);
+                kiss.style.opacity = '0';
+                kiss.style.transform = 'scale(2)';
+                setTimeout(() => kiss.remove(), 400);
+            };
+        }
+
+        function createEffect(x, y) {
+            const effect = document.createElement('div');
+            effect.className = 'effect-kiss';
+            effect.innerHTML = kissEmojis[Math.floor(Math.random() * kissEmojis.length)];
+            effect.style.left = x + 'px';
+            effect.style.top = y + 'px';
+            document.body.appendChild(effect);
+            setTimeout(() => effect.remove(), 1000);
+        }
+
+        // Add extra kissing effect when clicking the letter itself
+        document.getElementById('letter-container').onclick = (e) => {
+            createEffect(e.clientX, e.clientY);
+            createEffect(e.clientX + 20, e.clientY - 20);
+        };
+    </script>
+</body>
+</html>
